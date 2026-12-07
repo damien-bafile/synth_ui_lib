@@ -16,6 +16,9 @@ All notable changes to this project are documented in this file.
 - `Slider::getMin()` / `getMax()` and `VUSlider::isVertical()`, so callers
   can map a value to the pixel that sets it (`Slider::isVertical()` already
   existed; `VUSlider` always spans 0..1).
+- `TransportBar::setBounds(x, y, w, h)`: move or resize the bar after
+  construction (e.g. for a display whose width is chosen at run time); the
+  buttons follow.
 - CMake: `project()` now tracks `VERSION 1.0.0`, synced with `library.json`.
 - CMake: install rules and a `synth_ui_libConfig.cmake` package config, so
   downstream projects can `find_package(synth_ui_lib)`.

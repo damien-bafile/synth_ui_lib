@@ -54,3 +54,19 @@ TEST(TransportBarTest, TextPositionHelpers) {
     EXPECT_EQ(10 + 142, bar.leftTextX());
     EXPECT_EQ(0 + (20 - 7) / 2, bar.textY());
 }
+
+TEST(TransportBarTest, SetBoundsMovesMenuButtonToNewRightEdge) {
+    ui::TransportBar bar(0, 0, 300, 20);
+    bar.setMenuButton(true);
+    bar.setBounds(0, 0, 600, 20);
+    EXPECT_EQ(600, bar.getWidth());
+    ui::TouchDispatcher disp;
+    bar.addTo(disp);
+
+    tap(disp, 585, 10);  // menu button: x in [572, 598)
+    EXPECT_EQ(ui::TransportBar::BTN_MENU, bar.tappedButton());
+    tap(disp, 285, 10);  // where it was at width 300: now empty
+    EXPECT_EQ(-1, bar.tappedButton());
+    EXPECT_EQ(600 - 4 - ui::Framebuffer::textWidth("BPM 120") - 26 - 2 - 2,
+              bar.rightTextX("BPM 120"));
+}

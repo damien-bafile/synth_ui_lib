@@ -20,6 +20,14 @@ TransportBar::TransportBar(int x, int y, int w, int h)
             {0, 0, 0, 0, nullptr, TEXT_DIM, BG_DARK},
             {0, 0, 0, 0, nullptr, RECORD, BG_DARK},
             {0, 0, 0, 0, nullptr, ACCENT_3, BG_DARK}} {
+    setBounds(x, y, w, h);
+}
+
+void TransportBar::setBounds(int x, int y, int w, int h) noexcept {
+    x_ = x;
+    y_ = y;
+    w_ = w;
+    h_ = h;
     for (int i = 0; i < 4; i++)
         btns_[i].setBounds(btnX(i), btnY(), BTN_W, BTN_H);
 }

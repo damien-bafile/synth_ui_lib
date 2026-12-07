@@ -32,6 +32,10 @@ public:
 
     TransportBar(int x, int y, int w, int h);
 
+    // Move or resize the bar (e.g. when the display width changes). The
+    // buttons follow; swatches and text are placed from it at draw().
+    void setBounds(int x, int y, int w, int h) noexcept;
+
     void setSwatches(const uint16_t* colors, int count);
 
     // Per-track note activity animation (0-255 intensity per track).
