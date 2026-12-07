@@ -22,8 +22,8 @@ All widget classes live under =src/ui/=.
 | File                     | Class           | Description                                                     |
 |--------------------------+-----------------+-----------------------------------------------------------------|
 | button.h / button.cpp    | Button          | Labeled pressable button. Optional synth/FX icon, configurable colors, optional 1px border (can be flat). Reports tap via wasTapped(). |
-| slider.h / slider.cpp    | Slider          | Horizontal or vertical slider. Min/max range, label, colors. Reports via wasChanged(). |
-| vu_slider.h / vu_slider.cpp | VUSlider     | Vertical (default) or horizontal slider with integrated VU meter in track background. Green→orange→red gradient fill (METER_LOW/MID/HIGH, fixed across themes) + peak-hold line + clip indicator at top. Independent slider thumb. Reports via wasChanged(). Applies a one-pixel dead zone to meterValue/peakHold_ so sub-pixel noise doesn't flicker. |
+| slider.h / slider.cpp    | Slider          | Horizontal or vertical slider. Min/max range, label, colors. Reports via wasChanged(). getMin()/getMax()/isVertical() expose range and axis. |
+| vu_slider.h / vu_slider.cpp | VUSlider     | Vertical (default) or horizontal slider with integrated VU meter in track background. Green→orange→red gradient fill (METER_LOW/MID/HIGH, fixed across themes) + peak-hold line + clip indicator at top. Independent slider thumb. Reports via wasChanged(). Applies a one-pixel dead zone to meterValue/peakHold_ so sub-pixel noise doesn't flicker. isVertical() exposes the axis (value is always 0..1). |
 | toggle.h / toggle.cpp    | Toggle          | Small on/off toggle (default 30×16). Optionally labeled.        |
 | checkbox.h / checkbox.cpp| Checkbox        | Labeled checkbox (default 12×12 box + text).                    |
 | radio.h / radio.cpp      | Radio           | Circular radio button (default r=7) with label. Static drawGroup() for vertical groups. |

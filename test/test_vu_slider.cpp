@@ -36,3 +36,10 @@ TEST(VUSliderTest, SetValueClampsToUnitRange) {
     s.setValue(-5.0f);
     EXPECT_FLOAT_EQ(0.0f, s.getValue());
 }
+
+TEST(VUSliderTest, IsVerticalGetter) {
+    ui::VUSlider v(0, 0, 10, 100, 0, 0, true);
+    ui::VUSlider h(0, 0, 100, 10, 0, 0, false);
+    EXPECT_TRUE(v.isVertical());
+    EXPECT_FALSE(h.isVertical());
+}

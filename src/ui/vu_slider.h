@@ -32,6 +32,9 @@ public:
 
     void setPosition(int x, int y) noexcept { setBounds(x, y, w_, h_); }
 
+    // The slider value always spans 0..1; vertical sliders put 1 at the top.
+    bool isVertical() const noexcept { return vertical_; }
+
 private:
     float value_ = 0.0f;
     float peakHold_ = 0.0f;

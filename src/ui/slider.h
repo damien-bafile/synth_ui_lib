@@ -36,6 +36,8 @@ public:
     int getHeight() const noexcept { return h_; }
     const char* getLabel() const noexcept { return label_; }
     bool isVertical() const noexcept { return vertical_; }
+    float getMin() const noexcept { return min_; }
+    float getMax() const noexcept { return max_; }
 
 private:
     float min_, max_;

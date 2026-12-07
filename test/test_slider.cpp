@@ -34,3 +34,16 @@ TEST(SliderTest, SetValueClampsToRange) {
     s.setValue(-5.0f);
     EXPECT_FLOAT_EQ(0.0f, s.getValue());
 }
+
+TEST(SliderTest, RangeAndAxisGetters) {
+    ui::Slider h(0, 0, 100, 10, -2.0f, 6.0f, nullptr);
+    EXPECT_FLOAT_EQ(-2.0f, h.getMin());
+    EXPECT_FLOAT_EQ(6.0f, h.getMax());
+    EXPECT_FALSE(h.isVertical());
+    h.setRange(0.0f, 1.0f);
+    EXPECT_FLOAT_EQ(0.0f, h.getMin());
+    EXPECT_FLOAT_EQ(1.0f, h.getMax());
+
+    ui::Slider v(0, 0, 10, 100, 0.0f, 1.0f, nullptr, ui::ACCENT_1, ui::BG_DARK, true);
+    EXPECT_TRUE(v.isVertical());
+}

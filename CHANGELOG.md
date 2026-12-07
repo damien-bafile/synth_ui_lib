@@ -13,6 +13,9 @@ All notable changes to this project are documented in this file.
   `PopupMenu::itemBounds(i)`, `PageIndicator::prevBounds()` /
   `nextBounds()`, and `Keyboard::rowCount()`, `keyCount(row)`,
   `keyBounds(row, key)` and `keyDef(row, key)` for the current layer.
+- `Slider::getMin()` / `getMax()` and `VUSlider::isVertical()`, so callers
+  can map a value to the pixel that sets it (`Slider::isVertical()` already
+  existed; `VUSlider` always spans 0..1).
 - CMake: `project()` now tracks `VERSION 1.0.0`, synced with `library.json`.
 - CMake: install rules and a `synth_ui_libConfig.cmake` package config, so
   downstream projects can `find_package(synth_ui_lib)`.
