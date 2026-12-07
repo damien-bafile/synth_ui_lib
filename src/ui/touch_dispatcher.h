@@ -25,6 +25,14 @@ public:
     void reset();
     int count() const { return widgetCount_; }
 
+    // The i-th registered widget (0 <= i < count()), in dispatch order:
+    // highest zOrder first, then registration order. nullptr if out of
+    // range. Lets callers enumerate the current frame's widgets, e.g. for
+    // gamepad/keyboard focus navigation.
+    Widget* widget(int i) const {
+        return (i >= 0 && i < widgetCount_) ? widgets_[i] : nullptr;
+    }
+
     // Convert TouchState[] to TouchEvents and route
     void dispatch(const TouchState* touchPoints, int count,
                   uint32_t timestamp = 0);

@@ -19,6 +19,10 @@ public:
 
     void draw(Framebuffer& fb, int activeIndex);
 
+    // Number of tabs set by setTabs(). Tabs are equal width: tab i spans
+    // x + i * (width() / count()) for width() / count() pixels.
+    int count() const noexcept { return count_; }
+
     int selectedIndex() const noexcept { return selectedIndex_; }
     bool wasSelected() noexcept {
         bool v = wasSelected_;

@@ -45,6 +45,28 @@ TEST(TouchDispatcherTest, AddRemove) {
     EXPECT_EQ(0, disp.count());
 }
 
+TEST(TouchDispatcherTest, WidgetAccessor) {
+    ui::TouchDispatcher disp;
+    SpyWidget low, high, mid;
+    high.setZOrder(2);
+    mid.setZOrder(1);
+    EXPECT_EQ(nullptr, disp.widget(0));
+
+    disp.add(&low);
+    disp.add(&high);
+    disp.add(&mid);
+    ASSERT_EQ(3, disp.count());
+    // Dispatch order: highest zOrder first.
+    EXPECT_EQ(&high, disp.widget(0));
+    EXPECT_EQ(&mid, disp.widget(1));
+    EXPECT_EQ(&low, disp.widget(2));
+    EXPECT_EQ(nullptr, disp.widget(3));
+    EXPECT_EQ(nullptr, disp.widget(-1));
+
+    disp.clear();
+    EXPECT_EQ(nullptr, disp.widget(0));
+}
+
 TEST(TouchDispatcherTest, Clear) {
     ui::TouchDispatcher disp;
     SpyWidget w;

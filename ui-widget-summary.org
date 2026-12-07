@@ -9,7 +9,7 @@ All widget classes live under =src/ui/=.
 |-----------------------+-------------------+-----------------------------------------------------------------|
 | widget.h / widget.cpp | Widget            | Abstract base class for interactive widgets. Geometry, visibility, z-order, touch/gesture event system (tap, double-tap, long-press, drag). |
 | framebuffer.h / .cpp  | Framebuffer       | Drawing surface with pixel/rect/line/circle/fill/text primitives, synth/FX icon drawing, deferred overlay system (popups, dropdowns). |
-| touch_dispatcher.h    | TouchDispatcher   | Routes raw touch input to registered Widget instances. 2-point multitouch, capture, drag, long-press, double-tap, z-order hit testing. |
+| touch_dispatcher.h    | TouchDispatcher   | Routes raw touch input to registered Widget instances. 2-point multitouch, capture, drag, long-press, double-tap, z-order hit testing. count()/widget(i) enumerate registered widgets. |
 | touch_event.h         | TouchEvent        | Touch event data: position, phase (Began/Moved/Ended/Cancelled), finger ID, timestamp. |
 | touch.h / touch.cpp   | TouchState, TouchCalibration | Raw touch state + 6-parameter affine calibration transform. |
 | rect.h                | Rect              | Rectangle struct (x, y, w, h) with contains().                 |
@@ -29,7 +29,7 @@ All widget classes live under =src/ui/=.
 | radio.h / radio.cpp      | Radio           | Circular radio button (default r=7) with label. Static drawGroup() for vertical groups. |
 | textfield.h / textfield.cpp | TextField    | Single-line text input with cursor/focus state.                 |
 | dropdown.h / dropdown.cpp| Dropdown        | Selection dropdown (≤16 items, optional synth icons). 4 styles: CLASSIC, OUTLINED, UNDERLINED, COMPACT. Overlay-based expansion, auto-upward flip. |
-| tabbar.h / tabbar.cpp    | TabBar          | Full-width tab bar (≤6 equal tabs). Active tab fills with accent. Reports via wasSelected(). |
+| tabbar.h / tabbar.cpp    | TabBar          | Full-width tab bar (≤6 equal tabs). Active tab fills with accent. Reports via wasSelected(); count() gives the tab count. |
 | keyboard.h / keyboard.cpp| Keyboard        | Full QWERTY on-screen keyboard. 4 layers (lower/upper/symbols-1/symbols-2). Cursor, selection, backspace, space, return. |
 | piano_keyboard.h / piano_keyboard.cpp | PianoKeyboard | On-screen piano over a contiguous MIDI note range (≤32 keys). White keys full-height, black keys drawn on top (inset, shorter, hit-tested first). Reports note-on/off via wasNoteTriggered()/wasNoteReleased(). |
 | list_view.h / list_view.cpp | ListView | Scrollable item list / patch browser (≤64 items, generalizes Dropdown's fixed 16-item cap). Vertical-drag scrolling. Optional reorder mode: long-press then drag swaps rows past a half-row threshold; getOrder() exposes the resulting display order. |

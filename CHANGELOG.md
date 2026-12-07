@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- `TouchDispatcher::widget(int i)`: read-only access to the registered
+  widgets in dispatch order (with `count()`), e.g. for gamepad or
+  keyboard focus navigation over a screen's widgets.
+- `TabBar::count()`: the number of tabs set by `setTabs()`.
 - CMake: `project()` now tracks `VERSION 1.0.0`, synced with `library.json`.
 - CMake: install rules and a `synth_ui_libConfig.cmake` package config, so
   downstream projects can `find_package(synth_ui_lib)`.

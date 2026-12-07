@@ -24,6 +24,18 @@ TEST(TabBarTest, TapSelectsTabByPosition) {
     EXPECT_EQ(1, bar.selectedIndex());
 }
 
+TEST(TabBarTest, CountMatchesSetTabs) {
+    ui::TabBar bar(0, 0, 90, 20);
+    EXPECT_EQ(0, bar.count());
+    const char* labels[] = {"A", "B", "C"};
+    bar.setTabs(labels, 3);
+    EXPECT_EQ(3, bar.count());
+
+    const char* many[] = {"1", "2", "3", "4", "5", "6", "7", "8"};
+    bar.setTabs(many, 8);  // clamped to MAX_TABS
+    EXPECT_EQ(ui::TabBar::MAX_TABS, bar.count());
+}
+
 TEST(TabBarTest, TapFirstAndLastTab) {
     ui::TabBar bar(0, 0, 90, 20);
     const char* labels[] = {"A", "B", "C"};
