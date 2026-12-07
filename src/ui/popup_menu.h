@@ -32,6 +32,9 @@ public:
     bool wasDismissed() const;
     int itemCount() const { return itemCount_; }
 
+    // Where item i is painted and hit-tested; a zero rect if out of range.
+    Rect itemBounds(int i) const;
+
     void draw(Framebuffer& fb, uint32_t ticks);
 
     bool onTouchBegan(const TouchEvent&) override;

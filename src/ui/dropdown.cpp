@@ -38,6 +38,12 @@ void Dropdown::clearItems() {
     itemCount_ = 0;
 }
 
+Rect Dropdown::itemBounds(int i) const noexcept {
+    if (i < 0 || i >= itemCount_) return {0, 0, 0, 0};
+    int ih = getItemHeight();
+    return {x_, listOrigin() + i * ih, w_, ih};
+}
+
 int Dropdown::getItemHeight() const noexcept {
     switch (style_) {
         case DropdownStyle::COMPACT: return 14;

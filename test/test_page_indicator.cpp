@@ -59,3 +59,22 @@ TEST(PageIndicatorTest, TapMiddleTextDoesNotChangeDelta) {
     tap(disp, 50, 3);  // center, over the "PG n/m" readout
     EXPECT_EQ(0, pi.pageDelta());
 }
+
+TEST(PageIndicatorTest, PrevNextBoundsMatchHitTesting) {
+    uint8_t buf[W * H * 2] = {};
+    ui::Framebuffer fb(buf, W, H);
+    ui::PageIndicator pi(0, 0, 100);
+    EXPECT_EQ(0, pi.prevBounds().w);  // not laid out before draw()
+
+    pi.draw(fb, 2, 5);
+    ui::Rect prev = pi.prevBounds(), next = pi.nextBounds();
+    EXPECT_GT(prev.w, 0);
+    EXPECT_GT(next.x, prev.x);
+
+    ui::TouchDispatcher disp;
+    disp.add(&pi);
+    tap(disp, prev.x + prev.w / 2, prev.y + prev.h / 2);
+    EXPECT_EQ(-1, pi.pageDelta());
+    tap(disp, next.x + next.w / 2, next.y + next.h / 2);
+    EXPECT_EQ(1, pi.pageDelta());
+}

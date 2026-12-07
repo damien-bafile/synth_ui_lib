@@ -28,9 +28,9 @@ All widget classes live under =src/ui/=.
 | checkbox.h / checkbox.cpp| Checkbox        | Labeled checkbox (default 12×12 box + text).                    |
 | radio.h / radio.cpp      | Radio           | Circular radio button (default r=7) with label. Static drawGroup() for vertical groups. |
 | textfield.h / textfield.cpp | TextField    | Single-line text input with cursor/focus state.                 |
-| dropdown.h / dropdown.cpp| Dropdown        | Selection dropdown (≤16 items, optional synth icons). 4 styles: CLASSIC, OUTLINED, UNDERLINED, COMPACT. Overlay-based expansion, auto-upward flip. |
+| dropdown.h / dropdown.cpp| Dropdown        | Selection dropdown (≤16 items, optional synth icons). 4 styles: CLASSIC, OUTLINED, UNDERLINED, COMPACT. Overlay-based expansion, auto-upward flip. itemBounds(i) gives each list item's rect. |
 | tabbar.h / tabbar.cpp    | TabBar          | Full-width tab bar (≤6 equal tabs). Active tab fills with accent. Reports via wasSelected(); count() gives the tab count. |
-| keyboard.h / keyboard.cpp| Keyboard        | Full QWERTY on-screen keyboard. 4 layers (lower/upper/symbols-1/symbols-2). Cursor, selection, backspace, space, return. |
+| keyboard.h / keyboard.cpp| Keyboard        | Full QWERTY on-screen keyboard. 4 layers (lower/upper/symbols-1/symbols-2). Cursor, selection, backspace, space, return. rowCount()/keyCount()/keyBounds()/keyDef() expose key geometry. |
 | piano_keyboard.h / piano_keyboard.cpp | PianoKeyboard | On-screen piano over a contiguous MIDI note range (≤32 keys). White keys full-height, black keys drawn on top (inset, shorter, hit-tested first). Reports note-on/off via wasNoteTriggered()/wasNoteReleased(). |
 | list_view.h / list_view.cpp | ListView | Scrollable item list / patch browser (≤64 items, generalizes Dropdown's fixed 16-item cap). Vertical-drag scrolling. Optional reorder mode: long-press then drag swaps rows past a half-row threshold; getOrder() exposes the resulting display order. |
 | hbar.h / hbar.cpp        | HorizontalBar   | Progress/level bar + static drawCenteredCents() for bipolar displays (e.g. detune). Touch/drag adjustable (0..1 default). setBipolar(true)/isBipolar() switch to a centered bar over signed -1..1 with matching drag mapping. setFraction()/getFraction() seed/read the fraction directly (e.g. to sync an externally-owned value before drawing). |
@@ -52,13 +52,13 @@ All widget classes live under =src/ui/=.
 | meter_array.h / meter_array.cpp| MeterArray      | Multi-channel VU meter. VERTICAL, HORIZONTAL, or CIRCULAR styles. Peak hold. Green→orange→red color transitions (METER_LOW/MID/HIGH, fixed across themes). |
 | voice_meter.h / voice_meter.cpp| VoiceMeter      | Per-voice activity indicator boxes. Border: NONE, ACTIVE_ONLY, or ALL. |
 | label.h / label.cpp            | Label           | Text label with LEFT/CENTER/RIGHT/VERTICAL alignment.            |
-| page_indicator.h / page_indicator.cpp | PageIndicator | Page readout (PG p/c) with touchable < / > brackets.          |
+| page_indicator.h / page_indicator.cpp | PageIndicator | Page readout (PG p/c) with touchable < / > brackets; prevBounds()/nextBounds() give their rects. |
 
 * Composite / Higher-Level (compose multiple sub-widgets)
 
 | File                           | Class           | Description                                                     |
 |--------------------------------+-----------------+-----------------------------------------------------------------|
-| popup_menu.h / popup_menu.cpp  | PopupMenu       | Floating context menu (vertical list, overlay-based, self-dismissing). |
+| popup_menu.h / popup_menu.cpp  | PopupMenu       | Floating context menu (vertical list, overlay-based, self-dismissing). itemBounds(i) gives each item's rect. |
 | popup_slider.h / popup_slider.cpp | PopupSlider   | Floating slider window with value readout, close button, ± step buttons. Composes Slider + Button. |
 | transport_bar.h / transport_bar.cpp | TransportBar | Full-width transport strip: play/stop/rec buttons, color swatches (with note-activity pulse + scale), BPM timing indicators (SWEEP_BAR/PULSE/WALKING_DOT/STEP_PROGRESS), optional hamburger, status dot, left/right status text. Manages PlayState (STOPPED/PLAYING/PAUSED). |
 | infobar.h / infobar.cpp        | InfoBar         | Single-row status bar with left/right text, multi-segment colored text support. |

@@ -398,6 +398,33 @@ void Keyboard::keyRect(const RowDef& row, int rowIndex, int keyIndex,
     rh = keyH;
 }
 
+int Keyboard::rowCount() const {
+    int rows = 0;
+    getLayout(currentLayer_, rows);
+    return rows < ROWS ? rows : ROWS;
+}
+
+int Keyboard::keyCount(int row) const {
+    if (row < 0 || row >= rowCount()) return 0;
+    int rows = 0;
+    return getLayout(currentLayer_, rows)[row].count;
+}
+
+const Keyboard::KeyDef* Keyboard::keyDef(int row, int key) const {
+    if (key < 0 || key >= keyCount(row)) return nullptr;
+    int rows = 0;
+    return &getLayout(currentLayer_, rows)[row].keys[key];
+}
+
+Rect Keyboard::keyBounds(int row, int key) const {
+    if (key < 0 || key >= keyCount(row)) return {0, 0, 0, 0};
+    int rows = 0;
+    const RowDef& rd = getLayout(currentLayer_, rows)[row];
+    Rect r{0, 0, 0, 0};
+    keyRect(rd, row, key, r.x, r.y, r.w, r.h);
+    return r;
+}
+
 bool Keyboard::hitTestKey(int px, int py, int& row, int& key) const {
     if (py >= y_ && py < y_ + HEADER_H) {
         int textAreaX = x_ + 4;

@@ -67,3 +67,41 @@ TEST(DropdownTest, SetExpandedRaisesZOrder) {
     dd.setExpanded(false);
     EXPECT_EQ(0, dd.zOrder());
 }
+
+TEST(DropdownTest, ItemBoundsMatchHitTesting) {
+    ui::Dropdown dd(0, 0);
+    dd.addItem("A");
+    dd.addItem("B");
+    dd.addItem("C");
+
+    EXPECT_EQ(0, dd.itemBounds(-1).w);
+    EXPECT_EQ(0, dd.itemBounds(3).w);
+
+    ui::TouchDispatcher disp;
+    disp.add(&dd);
+    for (int i = 0; i < 3; i++) {
+        ui::Rect r = dd.itemBounds(i);
+        EXPECT_EQ(dd.getWidth(), r.w);
+        EXPECT_GT(r.h, 0);
+        dd.setExpanded(true);
+        tap(disp, r.x + r.w / 2, r.y + r.h / 2);
+        EXPECT_TRUE(dd.wasSelected());
+        EXPECT_EQ(i, dd.getSelectedIndex());
+    }
+}
+
+TEST(DropdownTest, ItemBoundsFollowUpwardOpening) {
+    ui::Dropdown dd(0, 100);
+    dd.addItem("A");
+    dd.addItem("B");
+    dd.setListLimits(0, 110);  // no room below: opens upward
+    ui::Rect last = dd.itemBounds(1);
+    EXPECT_LE(last.y + last.h, 100);  // above the header
+
+    ui::TouchDispatcher disp;
+    disp.add(&dd);
+    dd.setExpanded(true);
+    tap(disp, last.x + last.w / 2, last.y + last.h / 2);
+    EXPECT_TRUE(dd.wasSelected());
+    EXPECT_EQ(1, dd.getSelectedIndex());
+}

@@ -28,6 +28,11 @@ int PopupMenu::calcHeight(int count) {
     return count * 24 + 4;
 }
 
+Rect PopupMenu::itemBounds(int i) const {
+    if (i < 0 || i >= itemCount_) return {0, 0, 0, 0};
+    return {x_, y_ + 2 + i * itemH_, w_, itemH_};
+}
+
 void PopupMenu::show() {
     setVisible(true);
     selected_ = -1;

@@ -20,6 +20,11 @@ public:
     // Returns -1 (prev), 0 (none), or 1 (next) since last call.
     int pageDelta() noexcept { int d = delta_; delta_ = 0; return d; }
 
+    // The tappable "<" (previous page) and ">" (next page) areas, as laid
+    // out by the latest draw(). Zero width before the first draw().
+    Rect prevBounds() const noexcept { return {prev_x0_, y_, prev_x1_ - prev_x0_, h_}; }
+    Rect nextBounds() const noexcept { return {next_x0_, y_, next_x1_ - next_x0_, h_}; }
+
 protected:
     void onTap(const TouchEvent& e) override;
 

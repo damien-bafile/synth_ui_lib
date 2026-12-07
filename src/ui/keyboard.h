@@ -61,6 +61,14 @@ public:
     void dismiss();
     bool confirmed() const { return confirmed_; }
 
+    // Key geometry of the current layer, as drawn and hit-tested: rows
+    // 0..rowCount()-1, keys 0..keyCount(row)-1. keyBounds() is a zero rect
+    // for an out-of-range row or key; keyDef() is nullptr then.
+    int rowCount() const;
+    int keyCount(int row) const;
+    Rect keyBounds(int row, int key) const;
+    const KeyDef* keyDef(int row, int key) const;
+
     bool onTouchBegan(const TouchEvent&) override;
     void onTouchEnded(const TouchEvent&) override;
     void onTouchCancelled(const TouchEvent&) override;

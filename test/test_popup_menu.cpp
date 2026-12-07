@@ -69,3 +69,19 @@ TEST(PopupMenuTest, SetItemsResetsState) {
     EXPECT_EQ(3, menu.itemCount());
     EXPECT_EQ(-1, menu.getSelectedIndex());
 }
+
+TEST(PopupMenuTest, ItemBoundsMatchHitTesting) {
+    ui::PopupMenu::Item items[] = {{"One"}, {"Two"}, {"Three"}};
+    ui::PopupMenu menu(10, 20, items, 3);
+    EXPECT_EQ(0, menu.itemBounds(3).w);
+    for (int i = 0; i < 3; i++) {
+        ui::Rect r = menu.itemBounds(i);
+        EXPECT_EQ(menu.bounds().w, r.w);
+        menu.show();
+        int x = r.x + r.w / 2, y = r.y + r.h / 2;
+        menu.handleTouch({x, y, ui::TouchPhase::Began, 0, 0});
+        menu.handleTouch({x, y, ui::TouchPhase::Ended, 0, 0});
+        EXPECT_TRUE(menu.wasSelected());
+        EXPECT_EQ(i, menu.getSelectedIndex());
+    }
+}

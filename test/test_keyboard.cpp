@@ -94,3 +94,31 @@ TEST(KeyboardTest, DoubleTapSelectsWord) {
     EXPECT_EQ(0, kb.selBegin());
     EXPECT_EQ(5, kb.selEnd());
 }
+
+TEST(KeyboardTest, KeyGeometryGetters) {
+    ui::Keyboard kb(0, 0, 300, 200, ui::TEXT, ui::ACCENT_2);
+    ASSERT_EQ(4, kb.rowCount());
+    EXPECT_EQ(10, kb.keyCount(0));
+    EXPECT_EQ(0, kb.keyCount(4));
+    EXPECT_EQ(nullptr, kb.keyDef(0, 10));
+    EXPECT_EQ(0, kb.keyBounds(0, 10).w);
+
+    // Matches the geometry reference above.
+    ui::Rect q = kb.keyBounds(0, 0);
+    EXPECT_EQ(0, q.x);
+    EXPECT_EQ(28, q.y);
+    EXPECT_EQ(28, q.w);
+    EXPECT_EQ(41, q.h);
+    ASSERT_NE(nullptr, kb.keyDef(0, 0));
+    EXPECT_EQ('q', kb.keyDef(0, 0)->character);
+}
+
+TEST(KeyboardTest, TappingEachKeyBoundsCentreTypesThatKey) {
+    ui::Keyboard kb(0, 0, 300, 200, ui::TEXT, ui::ACCENT_2);
+    kb.activate();
+    for (int k = 0; k < kb.keyCount(0); k++) {
+        ui::Rect r = kb.keyBounds(0, k);
+        pressKeyAt(kb, r.x + r.w / 2, r.y + r.h / 2);
+    }
+    EXPECT_STREQ("qwertyuiop", kb.getText());
+}

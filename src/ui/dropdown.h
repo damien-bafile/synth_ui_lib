@@ -58,6 +58,11 @@ public:
     int getWidth() const noexcept { return w_; }
     int getHeight() const noexcept { return h_; }
 
+    // Where item i of the expanded list is painted and hit-tested (it opens
+    // upward when setListLimits() leaves no room below). Valid whether or
+    // not the list is open; a zero rect if i is out of range.
+    Rect itemBounds(int i) const noexcept;
+
 private:
     void drawClassic(Framebuffer& fb, int selectedIndex, bool expanded);
     void drawOutlined(Framebuffer& fb, int selectedIndex, bool expanded);
